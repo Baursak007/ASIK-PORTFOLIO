@@ -11,7 +11,7 @@ Static portfolio site (HTML, CSS, JS). No build step, no dependencies.
 
 ## Before publishing
 
-Replace the placeholder text in `work.html` (project 04, the SMM case) and the draft posts in `notes.html` with your own.
+Replace the draft posts in `notes.html` with your own.
 
 ## Publish on GitHub Pages
 
