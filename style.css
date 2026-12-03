@@ -1,11 +1,11 @@
 /* Hallmark · checked: 2026-11-21 · genre: editorial (inferred)
- * floor: 0 FAIL · fixed: 31 (tokens for every colour, instant focus ring, overflow-x clip, 1440 container cap, svh hero, no width/padding/height animation, line-height 1 on heads, labels in the body face, no eyebrow/status dot/HUD/arrows/middle dots/em dashes, accent word removed, content visible without scripting, balanced heads, marquee pauses on hover, tabular figures, 4px-scale cursor, tinted white) · structural: 7 printed (44a, 44c, 59, 71, 77, 78, 79)
+ * floor: 0 FAIL · fixed: 31 (tokens for every colour, instant focus ring, overflow-x clip, 1440 container cap, svh hero, no width/padding/height animation, line-height 1 on heads, labels in the body face, no eyebrow/status dot/HUD/arrows/middle dots/em dashes, accent word removed, content visible without scripting, balanced heads, tabular figures, 4px-scale cursor, tinted white) · structural: 7 printed (44a, 44c, 59, 71, 77, 78, 79)
  * built: the project · redesign: polish · v2.0.0 */
 /* Hallmark · dropped #scroll-n · the scroll percentage counter was a status-style decoration; nothing else read it */
 /* Hallmark · reworded "Arqa — barbershop website" to "Arqa: barbershop website" · 63 names the arrow and the dash */
 /* Hallmark · reworded "Let's talk" to "Let’s talk" · F1 names the straight apostrophe */
 /* Hallmark · dismissed 41 · --accent-ink is the ink on the accent pill button and matches the ground on purpose, it is never used for body text */
-/* Hallmark · waive 59 · gaps between the stats, marquee and Next link on the home page are the existing rhythm · moving them would redesign the layout the user kept */
+/* Hallmark · waive 59 · gaps between the stats, skills and Next link on the home page are the existing rhythm · moving them would redesign the layout the user kept */
 /* Hallmark · waive 71 · the small kicker inside each notes card sits above its own title, it heads the card and not a section · the card layout is the user's design */
 
 :root {
@@ -108,14 +108,12 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .stat b { display: block; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.03em; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 0.95rem; color: var(--muted); }
 
-/* ---------- marquee ---------- */
-.marquee-wrap { padding: 2.5rem 0; overflow: hidden; }
-.marquee-label { font-size: 0.95rem; color: var(--muted); margin-bottom: 1rem; }
-.marquee { display: flex; width: max-content; animation: scroll 28s linear infinite; }
-.marquee span { font-size: clamp(1.8rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.03em; padding-right: 3rem; color: var(--muted); text-transform: uppercase; white-space: nowrap; line-height: 1.1; }
-.marquee span::after { content: "✦"; color: var(--accent); margin-left: 3rem; font-size: 0.6em; vertical-align: middle; }
-@keyframes scroll { to { transform: translateX(-50%); } }
-.marquee-wrap:hover .marquee, .marquee-wrap:focus-within .marquee { animation-play-state: paused; }
+/* ---------- skills ---------- */
+.skills { padding-block: clamp(2rem, 4vw, 3.5rem); scroll-margin-top: 5rem; }
+.skills h2 { font-size: 1rem; font-weight: 500; color: var(--muted); margin-bottom: 1rem; }
+.skills ul { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; padding-inline-start: 1rem; }
+.skills li { font-size: clamp(1.125rem, 2.2vw, 1.75rem); line-height: 1.4; }
+.skills li::marker { color: var(--accent); font-size: 0.7em; }
 
 /* ---------- next-section link ---------- */
 .next { display: block; padding: 4rem 0; border-top: 1px solid var(--line); }
@@ -246,8 +244,6 @@ h1, h2, .next strong { overflow-wrap: break-word; }
   .hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
   .btn { justify-content: center; min-height: 3rem; }
   .stat { padding: 1.4rem 0; }
-  .marquee span { padding-right: 2rem; }
-  .marquee span::after { margin-left: 2rem; }
   .page-head { padding: 6.5rem 0 1.5rem; }
   .page-head h1 { font-size: clamp(2.6rem, 13vw, 6rem); }
   html[lang="ru"] .page-head h1 { font-size: clamp(2.1rem, 10.5vw, 5rem); }
@@ -337,27 +333,6 @@ body.has-cursor, body.has-cursor * { cursor: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-}
-
-/* ---------- glow on hover (mouse devices only, so touch screens don't keep it stuck) ---------- */
-:root {
-  --glow-a: color-mix(in srgb, var(--accent) 60%, transparent);
-  --glow-b: color-mix(in srgb, var(--accent) 28%, transparent);
-}
-.btn, .lang-btn, .theme-btn, .options button, .phone-top button, .site-footer a, .site-footer button, .nav a, .next strong, .contact-links a, .card, .logo {
-  transition-property: transform, color, background, border-color, box-shadow, text-shadow;
-  transition-duration: 0.3s;
-}
-@media (hover: hover) {
-  .btn:hover { box-shadow: 0 0 0 1px var(--accent), 0 0 22px var(--glow-a), 0 0 60px var(--glow-b); }
-  .btn.ghost:hover { box-shadow: 0 0 0 1px var(--accent), 0 0 22px var(--glow-b), 0 0 54px var(--glow-b), inset 0 0 18px var(--glow-b); color: var(--accent); }
-  .lang-btn:hover, .theme-btn:hover { box-shadow: 0 0 16px var(--glow-a), 0 0 36px var(--glow-b); }
-  .options button:hover { box-shadow: 0 0 16px var(--glow-b), inset 0 0 12px var(--glow-b); }
-  .card:hover { box-shadow: 0 0 26px var(--glow-b), 0 0 64px var(--glow-b); }
-  .nav a:hover, .site-footer a:hover, .site-footer button:hover, .phone-top button:hover { text-shadow: 0 0 12px var(--glow-a), 0 0 28px var(--glow-b); }
-  .nav a:hover::after { box-shadow: 0 0 10px var(--accent); }
-  .logo:hover { text-shadow: 0 0 16px var(--glow-a); }
-  .next:hover strong, .contact-links a:hover { text-shadow: 0 0 22px var(--glow-a), 0 0 60px var(--glow-b); }
 }
 
 /* going back: the page zooms out and swipes right, the previous one comes from the left */
