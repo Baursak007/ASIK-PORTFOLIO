@@ -238,7 +238,7 @@ test("cursor ring grows over links", async () => {
   const box = await page.locator('#nav a[href="work.html"]').boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });
   await page.waitForFunction(() => document.body.classList.contains("cursor-hover"));
-  await page.mouse.move(200, 500, { steps: 4 });
+  await page.locator("h1").hover();
   await page.waitForFunction(() => !document.body.classList.contains("cursor-hover"));
   await ctx.close();
 });
@@ -279,9 +279,10 @@ test("missing page returns the 404 page", async () => {
   await ctx.close();
 });
 
-test("loader finishes on the first visit and is skipped afterwards", async () => {
+test("home opens on the first visit with its featured project", async () => {
   const { ctx, page } = await open(desktop, "index.html");
   await page.waitForFunction(() => document.body.classList.contains("ready"), null, { timeout: 8000 });
-  await page.waitForSelector("#loader", { state: "detached", timeout: 3000 });
+  assert.equal(await page.locator("#loader").count(), 0);
+  assert.ok(await page.locator(".featured-work img").evaluate((image) => image.complete && image.naturalWidth > 0));
   await ctx.close();
 });

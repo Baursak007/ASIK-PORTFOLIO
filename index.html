@@ -13,10 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <noscript><style>.loader{display:none}</style></noscript>
 </head>
 <body>
-  <div class="loader" id="loader" aria-hidden="true"><span id="loader-n">000</span></div>
 
   <header class="site-header">
     <a class="logo" href="index.html">Asik</a>
@@ -36,17 +34,23 @@
 
   <main>
     <section class="hero">
-      <h1 class="big">
-        <span class="line"><span data-i18n="hero.l1">Bots that</span></span>
-        <span class="line"><span data-i18n="hero.l2">book clients</span></span>
-      </h1>
-      <div class="hero-foot">
-        <p class="lede" data-i18n="hero.lede">From Astana: Telegram bots, fast websites and social media for small businesses</p>
-        <div class="hero-actions">
-          <a class="btn" href="work.html" data-i18n="btn.work">Selected work</a>
-          <a class="btn ghost" href="contact.html" data-i18n="btn.contact">Contact</a>
+      <div class="hero-copy">
+        <h1 class="big">
+          <span class="line"><span data-i18n="hero.l1">Bots that</span></span>
+          <span class="line"><span data-i18n="hero.l2">book clients</span></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="lede" data-i18n="hero.lede">From Astana: Telegram bots, fast websites and social media for small businesses</p>
+          <div class="hero-actions">
+            <a class="btn" href="work.html" data-i18n="btn.work">Selected work</a>
+            <a class="btn ghost" href="contact.html" data-i18n="btn.contact">Contact</a>
+          </div>
         </div>
       </div>
+      <a class="featured-work" href="https://baursak007.github.io/Arqa-barbershop/" target="_blank" rel="noopener">
+        <img src="arqa.webp" width="1180" height="685" alt="">
+        <span class="feature-caption"><strong>Arqa</strong><span data-i18n="hero.arqa">Visit barbershop site</span></span>
+      </a>
     </section>
 
     <section class="stats reveal">
@@ -55,12 +59,15 @@
       <div class="stat"><b>AITU</b><span>Astana IT University</span></div>
     </section>
 
-    <section class="marquee-wrap reveal" aria-label="Skills">
-      <p class="marquee-label" data-i18n="mq.label">What I work with</p>
-      <div class="marquee" aria-hidden="true">
-        <span data-i18n="mq.bots">Telegram bots</span><span>SMM</span><span>HTML and CSS</span><span data-i18n="mq.ai">AI-assisted workflow</span><span>GitHub</span>
-        <span data-i18n="mq.bots">Telegram bots</span><span>SMM</span><span>HTML and CSS</span><span data-i18n="mq.ai">AI-assisted workflow</span><span>GitHub</span>
-      </div>
+    <section class="skills" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title" data-i18n="mq.label">What I work with</h2>
+      <ul>
+        <li data-i18n="mq.bots">Telegram bots</li>
+        <li>SMM</li>
+        <li>HTML and CSS</li>
+        <li data-i18n="mq.ai">AI-assisted workflow</li>
+        <li>GitHub</li>
+      </ul>
     </section>
 
     <a class="next reveal" href="work.html">

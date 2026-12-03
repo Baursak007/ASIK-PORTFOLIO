@@ -285,36 +285,5 @@
     document.addEventListener("mouseup", function () { document.body.classList.remove("cursor-down"); });
   }
 
-  // Loader (home page only, once per session)
-  var ld = document.getElementById("loader");
-  function ready() { document.body.classList.add("ready"); }
-  if (ld) {
-    var visited = false;
-    try { visited = sessionStorage.getItem("seen"); } catch (e) {}
-    if (visited || reduce) {
-      ld.remove();
-      ready();
-    } else {
-      var n = document.getElementById("loader-n");
-      var v = 0;
-      var t = setInterval(function () {
-        v += Math.ceil(Math.random() * 7);
-        if (v >= 100) {
-          v = 100;
-          clearInterval(t);
-          setTimeout(function () {
-            ld.classList.add("done");
-            ready();
-            try { sessionStorage.setItem("seen", "1"); } catch (e) {}
-            setTimeout(function () { ld.remove(); }, 800);
-          }, 250);
-        }
-        n.textContent = String(v).padStart(3, "0");
-      }, 45);
-    }
-  } else {
-    ready();
-    // the intro counter is for the first page of a visit only
-    try { sessionStorage.setItem("seen", "1"); } catch (e) {}
-  }
+  document.body.classList.add("ready");
 })();
